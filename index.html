@@ -1,46 +1,204 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    body {background-color: #1b1f1d}
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px 'Helvetica Neue'; color: #f1edd7; -webkit-text-stroke: #f1edd7}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #bbb7a3; -webkit-text-stroke: #bbb7a3}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: right; font: 13.0px 'Helvetica Neue'; color: #f1edd7; -webkit-text-stroke: #f1edd7; background-color: #0e120f; background-color: rgba(14, 18, 15, 0.79)}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #f1edd7; -webkit-text-stroke: #f1edd7; min-height: 15.0px}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; color: #f1de97; -webkit-text-stroke: #f1de97; background-color: #0e120f; background-color: rgba(14, 18, 15, 0.86); min-height: 16.0px}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 13.0px 'Helvetica Neue'; color: #d6d2bc; -webkit-text-stroke: #d6d2bc; background-color: #0e120f; background-color: rgba(14, 18, 15, 0.85)}
-    p.p8 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #bbb7a3; -webkit-text-stroke: #bbb7a3}
-    p.p10 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px '.SF NS'; color: #12130f; -webkit-text-stroke: #12130f; background-color: #cdad54}
-    li.li9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px 'Helvetica Neue'; color: #d6d2bc; -webkit-text-stroke: #d6d2bc}
-    span.s1 {font-kerning: none; text-shadow: 0.0px 2.0px 10.0px #000000}
-    span.s2 {font-kerning: none; text-shadow: 0.0px 1.0px 5.0px #000000}
-    span.s3 {font-kerning: none}
-    span.s4 {font-kerning: none; background-color: rgba(24, 28, 24, 0.95)}
-    span.s5 {background-color: rgba(24, 28, 24, 0.95); -webkit-text-stroke: 0px #000000}
-    ul.ul1 {list-style-type: disc}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suvilahti Skatepark Builder</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #171916;
+      color: #f4f0df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1 { margin-bottom: 6px; }
+
+    .intro, .help { color: #c2c2ad; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    button {
+      border: 1px solid #72766a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #292d27;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    button:hover { background: #3a4036; }
+
+    button[aria-pressed="true"] {
+      outline: 2px solid #d5b85a;
+      border-color: #d5b85a;
+    }
+
+    #clear {
+      margin-left: auto;
+      border-color: #a87363;
+    }
+
+    .status {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #dedac8;
+    }
+
+    .park {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(28px, 1fr));
+      gap: 5px;
+      padding: 10px;
+      border: 2px solid #74766a;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, transparent 48%, #ffffff08 49%, #ffffff08 51%, transparent 52%),
+        #858477;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      border: 1px solid #ffffff24;
+      border-radius: 5px;
+      background: #8f8d7d;
+      color: #191a17;
+      font-size: clamp(12px, 3vw, 22px);
+      cursor: pointer;
+    }
+
+    .tile:hover { filter: brightness(1.18); }
+
+    .tile[data-item="ramp"] { background: #c2a46d; }
+    .tile[data-item="rail"] { background: #9ba1a0; }
+    .tile[data-item="bowl"] { background: #71818a; }
+    .tile[data-item="crate"] { background: #98785c; }
+
+    @media (max-width: 520px) {
+      body { padding: 14px; }
+      .park { gap: 3px; padding: 6px; }
+      #clear { margin-left: 0; }
+    }
   </style>
 </head>
 <body>
-<p class="p1"><span class="s1"><b>DIY SPOT</b></span></p>
-<p class="p2"><span class="s1">Suvilahti-inspired skatepark</span></p>
-<p class="p3"><span class="s2">Loading the spot…</span></p>
-<p class="p4"><span class="s3"></span><br></p>
-<p class="p5"><span class="s3"></span><br></p>
-<p class="p6"><span class="s3">WASD move · Mouse look · 1 shovel · 2 trowel · Click to work · Esc pause</span></p>
-<h1 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 36.0px 'Helvetica Neue'; color: #f1edd7; -webkit-text-stroke: #f1edd7"><span class="s4"><b>Build the spot.</b><b></b></span></h1>
-<p class="p8"><span class="s4">Walk around the yard, grab a tool, and help turn rough concrete into a skateable DIY spot.</span></p>
-<ul class="ul1">
-  <li class="li9"><span class="s5"><b></b></span><span class="s4"><b>WASD</b> to move · <b>Mouse</b> to look</span></li>
-  <li class="li9"><span class="s5"><b></b></span><span class="s4"><b>1</b> shovel · collect mix and fill a repair</span></li>
-  <li class="li9"><span class="s5"><b></b></span><span class="s4"><b>2</b> trowel · smooth a filled repair</span></li>
-  <li class="li9"><span class="s5"><b></b></span><span class="s4"><b>Click</b> the pile or a repair while aiming at it</span></li>
-  <li class="li9"><span class="s5"><b></b></span><span class="s4"><b>Esc</b> releases the mouse</span></li>
-</ul>
-<p class="p10"><span class="s3">Enter the spot</span></p>
+  <h1>Suvilahti Skatepark Builder</h1>
+  <p class="intro">Build a DIY spot, one piece at a time.</p>
+
+  <div class="toolbar" aria-label="Choose a park piece">
+    <button type="button" data-choice="ramp" aria-pressed="true">Ramp</button>
+    <button type="button" data-choice="rail" aria-pressed="false">Rail</button>
+    <button type="button" data-choice="bowl" aria-pressed="false">Bowl</button>
+    <button type="button" data-choice="crate" aria-pressed="false">Crate</button>
+    <button type="button" data-choice="empty" aria-pressed="false">Eraser</button>
+    <button type="button" id="clear">Clear park</button>
+  </div>
+
+  <div class="status">
+    <span id="selected">Selected: Ramp</span>
+    <span id="count">Pieces: 0</span>
+  </div>
+
+  <main id="park" class="park" aria-label="Skatepark building grid"></main>
+
+  <p class="help">Choose a piece, then click a tile to place it. Your layout saves in this browser.</p>
+
+  <script>
+    const columns = 10;
+    const rows = 8;
+    const park = document.querySelector("#park");
+    const selectedLabel = document.querySelector("#selected");
+    const countLabel = document.querySelector("#count");
+    const names = {
+      ramp: "Ramp",
+      rail: "Rail",
+      bowl: "Bowl",
+      crate: "Crate",
+      empty: "Eraser"
+    };
+    const symbols = {
+      ramp: "▲",
+      rail: "━",
+      bowl: "◡",
+      crate: "▣",
+      empty: ""
+    };
+
+    let selected = "ramp";
+    let layout = loadLayout();
+
+    function loadLayout() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("suvilahti-park") || "[]");
+        return Array.isArray(saved) && saved.length === columns * rows
+          ? saved
+          : Array(columns * rows).fill("");
+      } catch {
+        return Array(columns * rows).fill("");
+      }
+    }
+
+    function saveLayout() {
+      localStorage.setItem("suvilahti-park", JSON.stringify(layout));
+    }
+
+    function render() {
+      park.innerHTML = "";
+
+      layout.forEach((item, index) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "tile";
+        tile.dataset.item = item || "empty";
+        tile.textContent = symbols[item] || "";
+        tile.setAttribute("aria-label", `Tile ${index + 1}: ${names[item] || "Empty"}`);
+
+        tile.addEventListener("click", () => {
+          layout[index] = selected === "empty" ? "" : selected;
+          saveLayout();
+          render();
+        });
+
+        park.appendChild(tile);
+      });
+
+      const pieces = layout.filter(Boolean).length;
+      countLabel.textContent = `Pieces: ${pieces}`;
+    }
+
+    document.querySelectorAll("[data-choice]").forEach((button) => {
+      button.addEventListener("click", () => {
+        selected = button.dataset.choice;
+        selectedLabel.textContent = `Selected: ${names[selected]}`;
+        document.querySelectorAll("[data-choice]").forEach((choice) => {
+          choice.setAttribute("aria-pressed", String(choice === button));
+        });
+      });
+    });
+
+    document.querySelector("#clear").addEventListener("click", () => {
+      layout = Array(columns * rows).fill("");
+      saveLayout();
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
